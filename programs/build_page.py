@@ -161,7 +161,11 @@ def main():
         )
 
     s.mount('https://', HTTPAdapter(max_retries=retries))
-
+    s.headers.update({
+        "User-Agent": "cinema/1.0 jean.valjean@gmail.com)",
+        "Accept": "application/json",
+        })
+    
     today = datetime.today()
     dates = [
         (today +  timedelta(days = k))
